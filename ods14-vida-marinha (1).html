@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ODS 14 — Vida Abaixo da Água</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Serif+4:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --deep: #020d1a;
+    --abyss: #010912;
+    --ocean: #043a5e;
+    --mid: #0a6e9e;
+    --surface: #1598c8;
+    --foam: #7cd4ef;
+    --light: #c9edf8;
+    --sand: #e8d5a3;
+    --coral: #e05c3a;
+    --danger: #c0392b;
+    --algae: #2ecc71;
+    --gold: #f4c842;
+    --text: #d0eaf5;
+    --muted: #6fa8c0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--abyss);
+    color: var(--text);
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── BUBBLES ── */
+  .bubbles-bg {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .bubble {
+    position: absolute;
+    bottom: -60px;
+    border-radius: 50%;
+    border: 1px solid rgba(100,200,240,.18);
+    background: radial-gradient(circle at 35% 35%, rgba(255,255,255,.07), transparent 70%);
+    animation: rise linear infinite;
+  }
+  @keyframes rise {
+    to { transform: translateY(-110vh) translateX(var(--sway)); opacity: 0; }
+  }
+
+  /* ── HERO ── */
+  #hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 4rem 2rem;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 100%, rgba(6,90,140,.55) 0%, transparent 70%),
+      radial-gradient(ellipse 120% 80% at 50% 0%, rgba(1,15,35,.9) 0%, transparent 60%),
+      linear-gradient(180deg, #010912 0%, #020f24 40%, #043a5e 100%);
+    overflow: hidden;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    font-family: 'Source Serif 4', serif;
+    font-size: .75rem;
+    letter-spacing: .25em;
+    text-transform: uppercase;
+    color: var(--foam);
+    border: 1px solid rgba(124,212,239,.35);
+    padding: .4rem 1.2rem;
+    border-radius: 2rem;
+    margin-bottom: 2rem;
+    position: relative;
+    z-index: 2;
+    animation: fadeUp .8s ease both;
+  }
+
+  #hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 9vw, 7.5rem);
+    font-weight: 900;
+    line-height: .95;
+    letter-spacing: -.02em;
+    color: #fff;
+    position: relative;
+    z-index: 2;
+    animation: fadeUp .9s .15s ease both;
+  }
+  #hero h1 em {
+    font-style: italic;
+    color: var(--foam);
+    display: block;
+  }
+
+  .hero-sub {
+    margin-top: 1.5rem;
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    color: var(--muted);
+    max-width: 600px;
+    line-height: 1.7;
+    position: relative;
+    z-index: 2;
+    animation: fadeUp .9s .3s ease both;
+  }
+
+  .hero-scroll {
+    margin-top: 3rem;
+    position: relative;
+    z-index: 2;
+    animation: fadeUp .9s .45s ease both;
+    cursor: pointer;
+    color: var(--foam);
+    font-size: .8rem;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .5rem;
+  }
+  .hero-scroll::after {
+    content: '';
+    display: block;
+    width: 1px;
+    height: 50px;
+    background: linear-gradient(to bottom, var(--foam), transparent);
+    animation: pulse 2s ease infinite;
+  }
+
+  /* ── WAVES ── */
+  .wave-divider {
+    position: relative;
+    height: 80px;
+    overflow: hidden;
+    background: transparent;
+  }
+  .wave-divider svg { position: absolute; bottom: 0; width: 100%; }
+
+  /* ── SECTIONS ── */
+  section {
+    position: relative;
+    z-index: 1;
+    padding: 6rem 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  section.full {
+    max-width: 100%;
+    padding: 6rem 0;
+  }
+
+  .section-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  .tag {
+    font-size: .7rem;
+    letter-spacing: .3em;
+    text-transform: uppercase;
+    color: var(--foam);
+    margin-bottom: 1rem;
+    display: block;
+    opacity: .8;
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 2rem;
+    color: #fff;
+  }
+  h2 em { font-style: italic; color: var(--foam); }
+
+  h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.3rem, 3vw, 2rem);
+    font-weight: 700;
+    color: var(--light);
+    margin: 2.5rem 0 1rem;
+  }
+
+  p {
+    font-size: clamp(.95rem, 1.5vw, 1.1rem);
+    line-height: 1.9;
+    color: #a8cfe0;
+    margin-bottom: 1.4rem;
+  }
+  p strong { color: var(--light); font-weight: 600; }
+  p em { color: var(--foam); font-style: italic; }
+
+  /* ── STAT CARDS ── */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin: 3rem 0;
+  }
+  .stat-card {
+    background: linear-gradient(135deg, rgba(6,90,140,.3), rgba(2,20,45,.6));
+    border: 1px solid rgba(124,212,239,.12);
+    border-radius: 16px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    backdrop-filter: blur(8px);
+    transition: transform .3s, border-color .3s;
+  }
+  .stat-card:hover { transform: translateY(-4px); border-color: rgba(124,212,239,.35); }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 900;
+    color: var(--foam);
+    display: block;
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: .85rem;
+    color: var(--muted);
+    margin-top: .5rem;
+    line-height: 1.4;
+  }
+
+  /* ── THREAT CARDS ── */
+  .threat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    margin: 3rem 0;
+  }
+  .threat-card {
+    background: linear-gradient(145deg, rgba(180,40,20,.1), rgba(2,10,25,.7));
+    border: 1px solid rgba(200,60,40,.2);
+    border-radius: 16px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform .3s, border-color .3s;
+  }
+  .threat-card:hover { transform: translateY(-4px); border-color: rgba(200,60,40,.5); }
+  .threat-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--coral), transparent);
+  }
+  .threat-icon { font-size: 2.2rem; margin-bottom: 1rem; display: block; }
+  .threat-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    color: var(--light);
+    margin-bottom: .7rem;
+  }
+  .threat-card p { font-size: .9rem; margin-bottom: 0; }
+
+  /* ── SOLUTION CARDS ── */
+  .solution-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin: 3rem 0;
+  }
+  .solution-card {
+    background: linear-gradient(145deg, rgba(0,80,60,.2), rgba(2,10,25,.7));
+    border: 1px solid rgba(46,204,113,.15);
+    border-radius: 16px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform .3s, border-color .3s;
+  }
+  .solution-card:hover { transform: translateY(-4px); border-color: rgba(46,204,113,.4); }
+  .solution-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--algae), transparent);
+  }
+  .solution-icon { font-size: 2.2rem; margin-bottom: 1rem; display: block; }
+  .solution-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    color: var(--light);
+    margin-bottom: .7rem;
+  }
+  .solution-card p { font-size: .9rem; margin-bottom: 0; }
+
+  /* ── BLOCKQUOTE ── */
+  blockquote {
+    border-left: 3px solid var(--foam);
+    padding: 1.5rem 2rem;
+    margin: 2.5rem 0;
+    background: rgba(20,100,150,.1);
+    border-radius: 0 12px 12px 0;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(1.1rem, 2vw, 1.4rem);
+    color: var(--light);
+    line-height: 1.6;
+  }
+  blockquote span {
+    display: block;
+    font-family: 'Source Serif 4', serif;
+    font-style: normal;
+    font-size: .8rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: .8rem;
+  }
+
+  /* ── SEPARATOR ── */
+  .sep {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(124,212,239,.2), transparent);
+    margin: 2rem 0;
+  }
+
+  /* ── ODS BANNER ── */
+  .ods-banner {
+    background: linear-gradient(135deg, #006994 0%, #003f6b 100%);
+    border-radius: 20px;
+    padding: 3rem;
+    margin: 3rem 0;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,.1);
+  }
+  .ods-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1;
+  }
+  .ods-label {
+    font-size: 1rem;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.7);
+    margin-top: .5rem;
+  }
+  .ods-targets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+    justify-content: center;
+    margin-top: 2rem;
+  }
+  .ods-target {
+    background: rgba(255,255,255,.1);
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 8px;
+    padding: .4rem .9rem;
+    font-size: .8rem;
+    color: rgba(255,255,255,.9);
+  }
+
+  /* ── FULL-WIDTH BG SECTIONS ── */
+  .bg-dark { background: rgba(1,9,18,.7); }
+  .bg-mid  { background: rgba(4,30,55,.4); }
+
+  /* ── CALL TO ACTION ── */
+  .cta-section {
+    text-align: center;
+    padding: 5rem 2rem;
+    background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(6,90,140,.3), transparent);
+  }
+  .cta-section h2 { margin-bottom: 1rem; }
+  .cta-section p { max-width: 600px; margin: 0 auto 2.5rem; }
+  .btn {
+    display: inline-block;
+    padding: .9rem 2.5rem;
+    border-radius: 3rem;
+    background: linear-gradient(135deg, var(--surface), var(--mid));
+    color: #fff;
+    font-family: 'Source Serif 4', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: .05em;
+    text-decoration: none;
+    transition: transform .2s, box-shadow .2s;
+    box-shadow: 0 8px 30px rgba(21,152,200,.3);
+    cursor: pointer;
+    border: none;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(21,152,200,.5); }
+
+  /* ── GAME SECTION ── */
+  #game-section {
+    max-width: 100%;
+    padding: 5rem 2rem;
+    text-align: center;
+    background:
+      radial-gradient(ellipse 100% 80% at 50% 50%, rgba(2,40,80,.6), transparent),
+      linear-gradient(180deg, var(--abyss), #010a1a);
+  }
+  #game-section h2 { margin-bottom: .5rem; }
+  #game-section > p { max-width: 600px; margin: 0 auto 2rem; }
+
+  #game-wrapper {
+    position: relative;
+    display: inline-block;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 0 60px rgba(0,100,160,.4), 0 0 0 1px rgba(124,212,239,.15);
+  }
+
+  #gameCanvas {
+    display: block;
+    background: #010e1f;
+  }
+
+  #game-ui {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+  }
+
+  #start-screen, #gameover-screen {
+    pointer-events: all;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    background: rgba(1,9,18,.82);
+    border-radius: 16px;
+    padding: 2.5rem 3rem;
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(124,212,239,.15);
+    max-width: 340px;
+    width: 90%;
+  }
+  #gameover-screen { display: none; }
+
+  .game-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    color: #fff;
+    text-shadow: 0 0 20px rgba(124,212,239,.5);
+  }
+  .game-emoji { font-size: 3rem; }
+  .game-desc { font-size: .85rem; color: var(--muted); line-height: 1.5; text-align: center; }
+  .score-display {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--foam);
+  }
+  .high-score-display {
+    font-size: .8rem;
+    color: var(--muted);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 3rem 2rem;
+    border-top: 1px solid rgba(124,212,239,.08);
+    color: var(--muted);
+    font-size: .85rem;
+    line-height: 1.8;
+  }
+  footer strong { color: var(--foam); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: .3; }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--abyss); }
+  ::-webkit-scrollbar-thumb { background: var(--ocean); border-radius: 3px; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(1,9,18,.7);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(124,212,239,.06);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--foam);
+    text-decoration: none;
+  }
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: .8rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--foam); }
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- BUBBLES -->
+<div class="bubbles-bg" id="bubbles"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">🌊 ODS 14</a>
+  <ul class="nav-links">
+    <li><a href="#poluicao">Poluição</a></li>
+    <li><a href="#especies">Espécies</a></li>
+    <li><a href="#solucoes">Soluções</a></li>
+    <li><a href="#game-section">Jogo</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-badge">Agenda 2030 · ODS 14 · Vida Abaixo da Água</div>
+  <h1>Os Oceanos<em>estão morrendo.</em></h1>
+  <p class="hero-sub">
+    Mais de 70% da superfície da Terra está coberta por mares que sustentam toda a vida no planeta — e nós os estamos destruindo em tempo real.
+  </p>
+  <a href="#introducao" class="hero-scroll">Role para descobrir</a>
+</section>
+
+<!-- INTRO -->
+<section id="introducao">
+  <span class="tag">Contexto Global</span>
+  <h2>O Oceano é o<em>coração do planeta</em></h2>
+
+  <p>O oceano cobre aproximadamente <strong>71% da superfície terrestre</strong>, abriga mais de <strong>700 mil espécies conhecidas</strong> — e provavelmente milhões ainda por descobrir —, regula o clima global, produz mais de metade do oxigênio que respiramos e é fonte de sustento para mais de <strong>3 bilhões de pessoas</strong>. Apesar disso, nas últimas décadas, o ser humano transformou esse ecossistema colossal em depósito de resíduos, campo de exploração industrial e vítima das mudanças climáticas que ele próprio provocou.</p>
+
+  <p>A <strong>ODS 14 — Vida Abaixo da Água</strong> é uma das metas centrais da Agenda 2030 das Nações Unidas. Ela reconhece que a conservação dos oceanos não é apenas uma questão ambiental: é uma questão de sobrevivência humana, de justiça social, de segurança alimentar e de sustentabilidade econômica global. Não podemos falar em desenvolvimento sustentável enquanto desviamos os olhos para o que fazemos com os mares.</p>
+
+  <p>Este site propõe um mergulho profundo — sem rodeios — nessa crise silenciosa. Falaremos sobre as formas de poluição que assolam os oceanos, sobre o colapso das populações de espécies marinhas, sobre as consequências devastadoras para os ecossistemas e para as comunidades humanas, e, principalmente, sobre as soluções concretas que já existem e precisam ser implementadas urgentemente.</p>
+
+  <div class="stats-grid reveal">
+    <div class="stat-card">
+      <span class="stat-num">8M</span>
+      <div class="stat-label">toneladas de plástico jogadas nos oceanos por ano</div>
+    </div>
+    <div class="stat-card">
+      <span class="stat-num">33%</span>
+      <div class="stat-label">dos estoques pesqueiros mundiais explorados além do limite sustentável</div>
+    </div>
+    <div class="stat-card">
+      <span class="stat-num">50%</span>
+      <div class="stat-label">dos recifes de coral já destruídos desde 1950</div>
+    </div>
+    <div class="stat-card">
+      <span class="stat-num">400+</span>
+      <div class="stat-label">zonas mortas identificadas nos oceanos do mundo</div>
+    </div>
+  </div>
+
+  <div class="ods-banner reveal">
+    <div class="ods-number">14</div>
+    <div class="ods-label">Conservação e uso sustentável dos oceanos, dos mares e dos recursos marinhos</div>
+    <div class="ods-targets">
+      <span class="ods-target">14.1 Poluição marinha</span>
+      <span class="ods-target">14.2 Ecossistemas marinhos</span>
+      <span class="ods-target">14.3 Acidificação dos oceanos</span>
+      <span class="ods-target">14.4 Pesca sustentável</span>
+      <span class="ods-target">14.5 Áreas marinhas protegidas</span>
+      <span class="ods-target">14.6 Subsídios à pesca predatória</span>
+      <span class="ods-target">14.7 Pequenas ilhas e países costeiros</span>
+    </div>
+  </div>
+</section>
+
+<!-- POLUIÇÃO -->
+<div class="bg-mid full" id="poluicao">
+  <div class="section-inner">
+    <section style="max-width:100%; padding: 4rem 0;">
+      <span class="tag">A Crise</span>
+      <h2>A Poluição dos<em>Mares</em></h2>
+
+      <p>Quando pensamos em poluição marinha, a primeira imagem que nos vem à mente costuma ser a de uma garrafa plástica flutuando na superfície. Mas essa é apenas a camada mais visível de um problema vastamente mais complexo, multidimensional e urgente. A poluição dos oceanos é resultado de décadas de descaso industrial, falhas sistêmicas de gestão de resíduos, ausência de regulação efetiva e de uma lógica econômica que externaliza os custos ambientais às custas dos ecossistemas marinhos.</p>
+
+      <h3>Plástico: O Inimigo Invisível</h3>
+
+      <p>Desde 1950, a humanidade produziu mais de <strong>8,3 bilhões de toneladas de plástico</strong>. Desse total, cerca de 91% nunca foi reciclado. Uma parcela assustadora — estimada em 8 a 12 milhões de toneladas por ano — termina nos oceanos, onde se fragmenta em <em>microplásticos</em>: partículas menores que 5 milímetros que penetram toda a cadeia alimentar marinha. Esses fragmentos foram encontrados no interior de peixes abissais a 11 quilômetros de profundidade, no gelo da Antártida, no sangue de tartarugas marinhas e, mais recentemente, no sangue humano e na placenta de recém-nascidos.</p>
+
+      <p>O chamado <strong>Grande Remendo de Lixo do Pacífico</strong> — um vórtice de detritos plásticos que flutua entre o Havaí e a Califórnia — tem área estimada entre 1,6 e 3,6 milhões de quilômetros quadrados, o equivalente a duas vezes o tamanho do Texas. Mas é importante notar: a maior parte do plástico oceânico não é visível a olho nu. Ele está fragmentado, disperso na coluna d'água ou depositado no fundo do mar, onde nenhuma câmera de documentário chega facilmente.</p>
+
+      <p>O impacto na vida marinha é devastador e multifacetado. Aves marinhas alimentam seus filhotes com tampinhas e isqueiros confundidos com peixes. Tartarugas ingerem sacolas plásticas acreditando serem águas-vivas. Baleias e golfinhos ficam presos em redes perdidas — o chamado <em>ghost fishing</em> (pesca fantasma) —, que continuam capturando e matando animais mesmo após serem abandonadas. Em uma necrópsia de cachalote realizada nas Filipinas em 2019, foram encontrados <strong>40 quilos de plástico</strong> no estômago do animal.</p>
+
+      <h3>Esgoto e Eutrofização</h3>
+
+      <p>O esgoto não tratado é uma das formas de poluição marinha mais antigas e mais negligenciadas. Em países em desenvolvimento — incluindo grande parte do Brasil —, entre <strong>60% e 80% do esgoto doméstico</strong> é despejado diretamente em rios, que por sua vez o carregam até o mar. Esse esgoto carrega patógenos bacterianos e virais, metais pesados, hormônios sintéticos, fármacos e, especialmente, nutrientes em excesso como nitrogênio e fósforo.</p>
+
+      <p>O excesso de nutrientes desencadeia o fenômeno chamado <em>eutrofização</em>: o crescimento explosivo de algas que cobre a superfície da água, bloqueia a penetração de luz solar, consome o oxigênio dissolvido e cria as chamadas <strong>zonas hipóxicas</strong> — regiões com teor de oxigênio tão baixo que a vida marinha simplesmente não consegue sobreviver. Existem hoje mais de 400 dessas "zonas mortas" nos oceanos do mundo, muitas delas criadas ou intensificadas pela combinação de esgoto e fertilizantes agrícolas.</p>
+
+      <p>A baía de Chesapeake, nos EUA, o Mar Báltico e a foz do rio Mississippi são exemplos emblemáticos. No Brasil, a Baía de Guanabara — que deveria ser um dos cartões-postais mais vivos do país — recebe diariamente toneladas de esgoto não tratado, transformando o que deveria ser um ecossistema rico em uma paisagem de dejetos e morte.</p>
+
+      <h3>Poluição Química e Industrial</h3>
+
+      <p>Além do esgoto, os oceanos recebem uma carga contínua de poluentes químicos provenientes da indústria: <strong>metais pesados</strong> como mercúrio, chumbo, cádmio e arsênio; <strong>compostos orgânicos persistentes</strong> como o DDT, as bifenilas policloradas (PCBs) e os retardadores de chama halogenados; e <strong>petróleo</strong>, proveniente tanto de derramamentos acidentais quanto de descargas operacionais rotineiras de embarcações.</p>
+
+      <p>O mercúrio, em especial, representa uma ameaça extraordinária. Liberado principalmente pela queima de carvão e pela mineração de ouro, ele se transforma em metilmercúrio ao entrar nos oceanos — uma forma orgânica altamente tóxica que se acumula nos tecidos dos organismos marinhos e se amplifica ao longo da cadeia alimentar, um processo chamado <em>bioacumulação</em>. Um atum no topo da cadeia alimentar pode conter concentrações de metilmercúrio <strong>10 mil vezes maiores</strong> do que a água ao seu redor — e esse mercúrio chega ao prato das pessoas.</p>
+
+      <p>Os vazamentos de petróleo são episódios dramáticos que frequentemente dominam as manchetes. O desastre do <em>Deepwater Horizon</em>, em 2010, liberou mais de 4 milhões de barris no Golfo do México, matando centenas de milhares de aves e mamíferos marinhos e devastando ecossistemas de pesca por anos. Mas os especialistas apontam que os vazamentos cotidianos, menores e menos noticiados, causam danos cumulativos que podem ser igualmente ou ainda mais severos a longo prazo.</p>
+
+      <h3>Acidificação e Aquecimento</h3>
+
+      <p>A poluição pelo CO₂ é talvez a mais insidiosa de todas porque é invisível, ubíqua e global. Os oceanos absorvem cerca de <strong>30% do CO₂ emitido pela humanidade</strong>. Isso atenua o aquecimento global na atmosfera, mas cria um problema devastador nos mares: quando o CO₂ se dissolve na água do mar, forma ácido carbônico, reduzindo o pH oceânico. Desde a Revolução Industrial, a acidez dos oceanos aumentou em cerca de <strong>26%</strong> — uma velocidade sem precedentes na história geológica recente.</p>
+
+      <p>Essa acidificação impede que moluscos, crustáceos, corais e organismos planctônicos formem suas conchas e esqueletos calcários. Os recifes de coral — que representam apenas 0,1% do oceano mas sustentam <strong>25% de toda a biodiversidade marinha</strong> — estão sendo literalmente dissolvidos e branqueados. Em 2016 e 2017, eventos de branqueamento massivo destruíram <strong>50% da Grande Barreira de Coral</strong> australiana, o maior organismo vivo do planeta.</p>
+
+      <div class="threat-grid reveal">
+        <div class="threat-card">
+          <span class="threat-icon">🛢️</span>
+          <h4>Petróleo e Hidrocarbonetos</h4>
+          <p>Derramamentos e descargas operacionais criam camadas impermeáveis que sufocam ecossistemas inteiros e contaminam cadeias alimentares por décadas.</p>
+        </div>
+        <div class="threat-card">
+          <span class="threat-icon">🧴</span>
+          <h4>Microplásticos</h4>
+          <p>Partículas invisíveis penetram em todos os níveis da cadeia alimentar, transportando poluentes tóxicos e causando danos hormonais e metabólicos.</p>
+        </div>
+        <div class="threat-card">
+          <span class="threat-icon">💧</span>
+          <h4>Esgoto e Nutrientes</h4>
+          <p>Nitrogênio e fósforo em excesso criam zonas mortas onde nenhuma vida sobrevive, sufocando recifes e pradarias marinhas.</p>
+        </div>
+        <div class="threat-card">
+          <span class="threat-icon">☠️</span>
+          <h4>Metais Pesados</h4>
+          <p>Mercúrio, chumbo e cádmio acumulam-se na gordura dos animais marinhos, chegando em altas concentrações à mesa dos consumidores.</p>
+        </div>
+        <div class="threat-card">
+          <span class="threat-icon">🌡️</span>
+          <h4>Aquecimento e Acidificação</h4>
+          <p>O CO₂ absorvido pelos oceanos eleva a acidez e a temperatura, destruindo corais e alterando a distribuição de todas as espécies marinhas.</p>
+        </div>
+        <div class="threat-card">
+          <span class="threat-icon">🔊</span>
+          <h4>Poluição Sonora</h4>
+          <p>Sonares militares, embarcações e perfurações sísmicas criam ruídos que desorientam cetáceos, interferem na comunicação e causam encalhamentos em massa.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- ESPÉCIES -->
+<section id="especies">
+  <span class="tag">Colapso Biológico</span>
+  <h2>A Dizimação dos<em>Seres Aquáticos</em></h2>
+
+  <p>A perda da biodiversidade marinha é uma das consequências mais graves e irreversíveis da crise oceânica. Espécies que levaram milhões de anos para evoluir estão sendo extintas em décadas. E o ritmo de perda está acelerando.</p>
+
+  <h3>Sobrepesca: O Colapso dos Estoques</h3>
+
+  <p>A sobrepesca é a ameaça mais direta e mais bem documentada à vida marinha. A Organização das Nações Unidas para Alimentação e Agricultura (FAO) estima que <strong>34,2% dos estoques pesqueiros globais</strong> estão sendo explorados além dos limites biologicamente sustentáveis, e outros 57,3% já atingiram o máximo de exploração possível sem recuperação. Na prática, isso significa que quase <strong>91% dos estoques pesqueiros do mundo</strong> já não têm margem para qualquer expansão da pesca.</p>
+
+  <p>As consequências são devastadoras não apenas para as espécies exploradas, mas para todo o ecossistema. A remoção massiva de predadores de topo — como tubarões, atum, marlim e bacalhau — causa desequilíbrios em cascata que podem reestruturar completamente um ecossistema marinho. O colapso do bacalhau do Atlântico Norte, nos anos 1990, é um exemplo icônico: décadas de sobrepesca industrial levaram ao colapso total do estoque, devastando comunidades pesqueiras inteiras e alterando permanentemente o ecossistema marinho do nordeste do Canadá.</p>
+
+  <p>A pesca industrial moderna utiliza tecnologias que tornam a evasão praticamente impossível: sonares de alta resolução, redes de cerco que envolvem cardumes inteiros, arrasto de fundo que raspa o leito marinho como um trator asfaltando uma floresta. A pesca de arrasto destrói habitats de corais de água fria, pradarias de ervas marinhas e bancos de esponjas que levaram séculos para se formar — e pode varrer instantaneamente toneladas de fauna não-alvo (<em>bycatch</em>), incluindo tartarugas, golfinhos, aves marinhas e peixes juvenis.</p>
+
+  <blockquote>
+    "Se a pesca continuar nos padrões atuais, os oceanos podem estar essencialmente esvaziados de peixes comercialmente viáveis até 2048."
+    <span>— Estudo publicado na revista Science (Worm et al., 2006)</span>
+  </blockquote>
+
+  <h3>Tubarões: Os Guardiões Ameaçados</h3>
+
+  <p>Os tubarões são talvez os animais mais malcompreendidos e mais cruciais para a saúde dos oceanos. Como predadores de topo, eles regulam populações de presas, removem animais doentes e mantêm a estrutura dos ecossistemas marinhos. Um oceano sem tubarões é como uma floresta sem leões — o desequilíbrio se propaga por toda a teia alimentar.</p>
+
+  <p>A União Internacional para a Conservação da Natureza (IUCN) estima que <strong>37% das espécies de tubarões e raias</strong> estão ameaçadas de extinção. A pesca de tubarões para a obtenção de barbatanas — uma iguaria em países asiáticos — mata entre <strong>73 e 100 milhões de tubarões por ano</strong>. A prática da "finagem", em que as barbatanas são cortadas e o animal, ainda vivo, é devolvido ao mar para afundar e morrer, é uma das formas mais cruéis e predatórias de exploração da vida selvagem.</p>
+
+  <h3>Tartarugas, Cetáceos e a Megafauna Marinha</h3>
+
+  <p>Todas as sete espécies de tartarugas marinhas estão classificadas como ameaçadas ou em perigo crítico de extinção. Elas enfrentam ameaças múltiplas e simultâneas: ingestão de plástico, captura incidental em redes de pesca, destruição de praias de desova pelo desenvolvimento costeiro e turismo desordenado, caça ilegal e perturbação pelos efeitos das mudanças climáticas, que alteram a temperatura das praias e influenciam a determinação do sexo dos filhotes.</p>
+
+  <p>Os cetáceos — baleias, golfinhos e botos — também enfrentam um cenário preocupante. O boto-cor-de-rosa (<em>Inia geoffrensis</em>), ícone da Amazônia, teve sua população reduzida em mais de <strong>94% nos últimos 50 anos</strong> na bacia do Araguaia-Tocantins, segundo estudos recentes. A baiji, o golfinho branco do Yangtze, foi declarada extinta em 2006 — a primeira extinção de um cetáceo pela ação humana na história moderna.</p>
+
+  <p>Baleias-azuis, os maiores animais que já existiram na Terra, foram caçadas quase até a extinção no século XX. A população global, que pode ter chegado a 350 mil indivíduos, foi reduzida a menos de <strong>1% desse número</strong> pela caça industrial. Embora a moratória comercial à caça de baleias de 1986 tenha permitido alguma recuperação, elas ainda enfrentam ameaças graves de colisões com embarcações, emaranhamento em redes e intoxicação por contaminantes.</p>
+
+  <h3>Recifes de Coral: Cidades Submarinas em Colapso</h3>
+
+  <p>Os recifes de coral são os ecossistemas mais biodiversos e produtivos do oceano. Embora cubram menos de 0,1% do leito marinho, fornecem abrigo, reprodução e alimentação para mais de <strong>4.000 espécies de peixes</strong> e incontáveis invertebrados — representando até 25% de toda a biodiversidade marinha. Para mais de 500 milhões de pessoas em regiões costeiras tropicais, os recifes são fundamentais para a segurança alimentar, a proteção contra tempestades e o sustento econômico via turismo e pesca.</p>
+
+  <p>O panorama atual é alarmante. Metade dos recifes de coral do mundo já foi destruída. Os demais enfrentam ameaças combinadas que tornam sua sobrevivência cada vez mais incerta: o aumento da temperatura dos oceanos causa o branqueamento — os corais expulsam as algas simbióticas que lhes dão cor e energia, tornando-se brancos e vulneráveis à morte; a acidificação dissolve seus esqueletos; a poluição física e química sufoca os organismos que os habitam; e a pesca com dinamite e cianeto, ainda praticada em partes da Ásia e da África, os destrói instantaneamente.</p>
+
+  <p>Em 2021, um estudo abrangente na revista <em>One Earth</em> estimou que, mesmo se o aquecimento global for limitado a 1,5°C acima dos níveis pré-industriais, <strong>70 a 90% dos recifes de coral</strong> do mundo serão destruídos. No cenário de 2°C — que parece cada vez mais provável —, a perda seria de <strong>99%</strong>.</p>
+
+  <div class="sep"></div>
+
+  <h3>O Que Está em Jogo</h3>
+
+  <p>A morte dos oceanos não é apenas uma tragédia ecológica. É uma crise civilizatória. Os oceanos fornecem mais da metade do oxigênio que respiramos, regulam o clima através de correntes oceânicas e da absorção de calor, produzem proteínas para bilhões de pessoas e geram trilhões de dólares em serviços ecossistêmicos. <strong>A economia oceânica global vale mais de 2,5 trilhões de dólares por ano</strong> — e está em colapso.</p>
+
+  <p>As comunidades pesqueiras artesanais — especialmente no Sul Global — são as mais vulneráveis. No Brasil, mais de <strong>1 milhão de pescadores artesanais</strong> dependem da pesca para sua sobrevivência, em comunidades costeiras e ribeirinhas que não têm alternativas econômicas. Quando os peixes somem, quando os recifes morrem, quando a água se torna tóxica, são essas comunidades que pagam o preço mais alto de um problema que, em grande medida, não criaram.</p>
+</section>
+
+<!-- CAUSAS PROFUNDAS -->
+<div class="bg-dark full">
+  <div class="section-inner">
+    <section style="max-width:100%; padding: 4rem 0;">
+      <span class="tag">Análise Estrutural</span>
+      <h2>As Raízes<em>do Problema</em></h2>
+
+      <p>Para além dos sintomas visíveis — plástico flutuante, peixes morrendo, recifes branqueados —, é preciso entender as causas estruturais que tornam a degradação oceânica não apenas um acidente, mas uma consequência quase lógica do sistema econômico e político que organizamos.</p>
+
+      <h3>A Lógica da Externalização</h3>
+
+      <p>O modelo econômico dominante trata os oceanos como um bem comum ilimitado e gratuito: um lugar para despejar resíduos sem custo, para extrair recursos sem reposição, para usar como rota comercial sem indenização. Os custos reais dessa degradação — a morte de espécies, o colapso de ecossistemas, a perda de serviços ambientais — são chamados pelos economistas de <em>externalidades negativas</em>. Eles não aparecem no balanço das empresas. Eles são pagos pela sociedade, pelas comunidades costeiras, pelos povos pesqueiros, pelas gerações futuras — e pelas próprias espécies marinhas, que não têm voz.</p>
+
+      <p>Enquanto essa externalização for tolerada — enquanto for mais barato poluir do que tratar, mais lucrativo sobrepescar do que conservar —, a degradação continuará. O problema não é apenas técnico: é político e econômico. Exige não apenas tecnologias mais limpas, mas uma reestruturação profunda dos incentivos que governam a relação entre a economia humana e os oceanos.</p>
+
+      <h3>Governança Oceânica Fragmentada</h3>
+
+      <p>Os oceanos são, em sua maior parte, espaços internacionais. A <strong>Convenção das Nações Unidas sobre o Direito do Mar (UNCLOS)</strong>, de 1982, estabelece um framework jurídico, mas sua implementação é fragmentada, seus mecanismos de enforcement são fracos, e a cooperação internacional em temas como pesca ilegal, poluição transfronteiriça e proteção de alto-mar é cronicamente insuficiente. Estima-se que <strong>30% da pesca global seja ilegal, não declarada ou não regulamentada</strong> — um roubo sistemático dos comuns globais que é extremamente difícil de fiscalizar.</p>
+
+      <p>Apenas cerca de <strong>8% do oceano</strong> está sob alguma forma de proteção, e desse total, grande parte é "proteção de papel" — áreas formalmente designadas mas sem fiscalização efetiva, financiamento adequado ou envolvimento das comunidades locais. O objetivo global acordado é proteger pelo menos 30% do oceano até 2030 — mas estamos dramaticamente atrasados.</p>
+
+      <h3>Subsídios Perversos</h3>
+
+      <p>Um dos paradoxos mais perturbadores da política pesqueira global é o fato de que governos ao redor do mundo subsidiam ativamente a destruição dos estoques pesqueiros. Estudos da OCDE e do Banco Mundial estimam que os subsídios públicos à indústria pesqueira somam entre <strong>30 e 35 bilhões de dólares por ano</strong> globalmente. Uma parcela significativa desse valor — estimada em 22 bilhões de dólares — vai para frotas de longo curso que pescam em alto mar e em águas de países em desenvolvimento, frequentemente de forma insustentável ou ilegal.</p>
+
+      <p>Em outras palavras: os contribuintes estão pagando para que os oceanos sejam esgotados. É um absurdo econômico e moral que se perpetua por décadas graças ao poder de lobby da indústria pesqueira industrial e à inércia das estruturas políticas nacionais.</p>
+    </section>
+  </div>
+</div>
+
+<!-- SOLUÇÕES -->
+<section id="solucoes">
+  <span class="tag">Caminhos para a Recuperação</span>
+  <h2>O Que Pode <em>Ser Feito</em></h2>
+
+  <p>A boa notícia — e ela existe — é que os oceanos têm uma capacidade impressionante de se recuperar quando as pressões são aliviadas. Ecossistemas que pareciam irremediavelmente degradados voltaram à vida quando a poluição foi reduzida e a pesca foi controlada. As soluções existem. O que falta é vontade política, financiamento adequado e engajamento coletivo em escala.</p>
+
+  <h3>1. Fim da Poluição Plástica</h3>
+
+  <p>Em 2022, 175 nações concordaram em negociar um <strong>Tratado Global Contra a Poluição Plástica</strong>, o que representa o avanço ambiental mais significativo desde o Acordo de Paris. O tratado tem potencial para estabelecer metas vinculantes de redução de produção, responsabilidade estendida dos produtores e padrões mínimos para gestão de resíduos. A implementação efetiva desse tratado é uma das prioridades mais urgentes.</p>
+
+  <p>No nível individual e local, isso se traduz em: banimento de plásticos de uso único (já implementado em mais de 70 países), sistemas de depósito para embalagens, infraestrutura robusta de coleta e reciclagem, e, fundamentalmente, uma transição para modelos de economia circular que eliminem o conceito de "descarte" da cadeia produtiva.</p>
+
+  <h3>2. Expansão das Áreas Marinhas Protegidas</h3>
+
+  <p>A ciência é inequívoca: <em>no-take zones</em> — áreas marinhas onde a pesca e a exploração são completamente proibidas — são ferramentas extraordinariamente eficazes para a recuperação da biodiversidade marinha. Dentro dessas áreas, as populações de peixes se recuperam rapidamente, e o "derramamento" de indivíduos para fora das zonas protegidas pode beneficiar a pesca em toda a região circundante.</p>
+
+  <p>O acordo "30x30" — proteger 30% do oceano até 2030 — ganhou respaldo de mais de 100 países na COP15 de biodiversidade em 2022. O <strong>Tratado do Alto Mar</strong>, aprovado em 2023, foi um marco histórico, permitindo pela primeira vez a criação de áreas marinhas protegidas em alto mar. Agora, o desafio é ratificar e implementar esses acordos com financiamento adequado e mecanismos reais de fiscalização.</p>
+
+  <h3>3. Reforma da Pesca Global</h3>
+
+  <p>A transição para uma pesca sustentável requer uma combinação de medidas: eliminação dos subsídios à pesca predatória, fortalecimento dos sistemas de monitoramento e rastreamento de embarcações, estabelecimento de cotas baseadas em evidências científicas, proteção dos direitos das comunidades pesqueiras artesanais e investimento em aquicultura sustentável como alternativa à pesca extrativista.</p>
+
+  <p>A tecnologia pode ser uma aliada poderosa: sistemas de monitoramento por satélite como o <em>Global Fishing Watch</em> já permitem rastrear embarcações pesqueiras em tempo real em todo o mundo, identificando pesca ilegal em áreas protegidas ou em alto mar. O desafio é garantir que essa capacidade tecnológica seja acompanhada de vontade política e recursos para a aplicação efetiva da lei.</p>
+
+  <h3>4. Gestão Integrada de Resíduos e Esgoto</h3>
+
+  <p>Nos países em desenvolvimento, o investimento em infraestrutura de saneamento básico é simultaneamente uma prioridade de saúde pública e de proteção ambiental. Cada Real investido em tratamento de esgoto é um Real investido na recuperação dos mares. No Brasil, o <strong>Marco Legal do Saneamento</strong>, aprovado em 2020, estabeleceu metas ambiciosas de universalização do tratamento de esgoto até 2033 — mas a velocidade de implementação precisa acelerar dramaticamente para que essas metas sejam cumpridas.</p>
+
+  <h3>5. Ação Climática Urgente</h3>
+
+  <p>Nenhuma medida de proteção oceânica será suficiente se o aquecimento global não for controlado. A acidificação dos oceanos e o aumento de temperatura são ameaças existenciais para os recifes de coral e para incontáveis espécies marinhas que não conseguem se adaptar na velocidade em que as condições estão mudando. A transição rápida para fontes de energia renováveis e a eliminação das emissões de carbono são, portanto, medidas fundamentais de conservação marinha — mesmo que não pareçam diretamente relacionadas ao oceano.</p>
+
+  <h3>6. Restauração de Ecossistemas</h3>
+
+  <p>A restauração ativa de ecossistemas marinhos degradados já é uma realidade em diversas partes do mundo. Projetos de transplante de coral resistente ao calor estão sendo desenvolvidos em laboratórios ao redor do mundo. A restauração de manguezais — que sequestram carbono com eficiência muito superior às florestas tropicais e funcionam como berçário para incontáveis espécies marinhas — é tanto uma medida de conservação quanto de mitigação climática. A recuperação de pradarias de ervas marinhas e de bancos de ostras cria habitats vitais e filtra naturalmente a água do mar.</p>
+
+  <div class="solution-grid reveal">
+    <div class="solution-card">
+      <span class="solution-icon">🚫</span>
+      <h4>Banir Plásticos de Uso Único</h4>
+      <p>Legislações nacionais e locais que eliminem sacolas, canudos, copos e embalagens descartáveis, com transição para alternativas biodegradáveis.</p>
+    </div>
+    <div class="solution-card">
+      <span class="solution-icon">🌊</span>
+      <h4>Zonas Marinhas Protegidas</h4>
+      <p>Expandir as áreas de proteção integral para 30% do oceano até 2030, com fiscalização real e envolvimento das comunidades locais.</p>
+    </div>
+    <div class="solution-card">
+      <span class="solution-icon">🎣</span>
+      <h4>Pesca Sustentável</h4>
+      <p>Eliminar subsídios predatórios, implementar cotas científicas e garantir os direitos dos pescadores artesanais frente à pesca industrial.</p>
+    </div>
+    <div class="solution-card">
+      <span class="solution-icon">🏭</span>
+      <h4>Saneamento Universal</h4>
+      <p>Investir em infraestrutura de tratamento de esgoto, especialmente em zonas costeiras, para eliminar a poluição orgânica e química dos mares.</p>
+    </div>
+    <div class="solution-card">
+      <span class="solution-icon">☀️</span>
+      <h4>Transição Energética</h4>
+      <p>Descarbonizar a economia global para frear a acidificação e o aquecimento dos oceanos, condição sine qua non para a sobrevivência dos corais.</p>
+    </div>
+    <div class="solution-card">
+      <span class="solution-icon">🌿</span>
+      <h4>Restauração de Ecossistemas</h4>
+      <p>Replantio de manguezais, restauração de recifes com corais resistentes e recuperação de pradarias marinhas como habitats vitais.</p>
+    </div>
+    <div class="solution-card">
+      <span class="solution-icon">🔬</span>
+      <h4>Ciência e Monitoramento</h4>
+      <p>Financiar pesquisa oceânica, sistemas de vigilância por satélite e dados abertos para guiar políticas baseadas em evidências.</p>
+    </div>
+    <div class="solution-card">
+      <span class="solution-icon">📚</span>
+      <h4>Educação e Consciência</h4>
+      <p>Incluir educação ambiental marinha nas escolas e empoderar comunidades costeiras como guardiãs do oceano.</p>
+    </div>
+    <div class="solution-card">
+      <span class="solution-icon">🤝</span>
+      <h4>Cooperação Internacional</h4>
+      <p>Fortalecer o Tratado do Alto Mar, implementar o Tratado Global do Plástico e criar mecanismos de financiamento climático para países vulneráveis.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-section reveal">
+  <span class="tag">Sua Parte</span>
+  <h2>O Oceano<em>precisa de você</em></h2>
+  <p>A crise oceânica parece distante, mas começa na torneira que deixamos aberta, no plástico que não reciclamos, no peixe sobreexplotado que compramos sem perguntar a origem. Cada escolha importa. Cada voz importa.</p>
+  <a href="https://www.un.org/sustainabledevelopment/oceans/" target="_blank" class="btn">Saiba mais sobre a ODS 14</a>
+</div>
+
+<div class="sep" style="max-width: 900px; margin: 0 auto;"></div>
+
+<!-- GAME SECTION -->
+<div id="game-section">
+  <span class="tag" style="display:block; text-align:center; margin-bottom:1rem;">Mini-Jogo</span>
+  <h2>🐟 Flappy Fish</h2>
+  <p style="color: var(--muted); margin-bottom: 2rem;">Você é um peixe tentando sobreviver num mar poluído. Desvie dos canos de esgoto 🚰 e esquive dos arpões 🔱 lançados em sua direção. Pressione <strong style="color:var(--foam)">Espaço</strong> ou toque na tela para nadar.</p>
+
+  <div id="game-wrapper">
+    <canvas id="gameCanvas" width="480" height="550"></canvas>
+    <div id="game-ui">
+      <div id="start-screen">
+        <div class="game-emoji">🐟</div>
+        <div class="game-title">Flappy Fish</div>
+        <div class="game-desc">Desvie dos canos de esgoto 🚰<br>Esquive dos arpões 🔱<br>Sobreviva ao mar poluído!</div>
+        <button class="btn" id="startBtn" style="margin-top:.5rem">Iniciar</button>
+      </div>
+      <div id="gameover-screen">
+        <div class="game-emoji">💀</div>
+        <div class="game-title">Fim de Jogo</div>
+        <div class="score-display" id="finalScore">0 pontos</div>
+        <div class="high-score-display" id="highScoreDisplay"></div>
+        <div class="game-desc" style="margin-top:.5rem">Os oceanos precisam de proteção.<br>Cada peixe conta.</div>
+        <button class="btn" id="restartBtn" style="margin-top:.5rem">Jogar Novamente</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p><strong>ODS 14 — Vida Abaixo da Água</strong></p>
+  <p>Conteúdo educacional baseado na Agenda 2030 das Nações Unidas</p>
+  <p style="margin-top:1rem; font-size:.75rem; opacity:.6;">Fontes: ONU, FAO, IUCN, IPBES, Science, Nature, WWF, IUCN Red List</p>
+</footer>
+
+<script>
+/* ─────────────────────────────────────────
+   BUBBLES (page decoration)
+───────────────────────────────────────── */
+(function() {
+  const container = document.getElementById('bubbles');
+  for (let i = 0; i < 30; i++) {
+    const b = document.createElement('div');
+    b.className = 'bubble';
+    const size = 6 + Math.random() * 40;
+    const left = Math.random() * 100;
+    const delay = Math.random() * 15;
+    const dur  = 8 + Math.random() * 20;
+    const sway = (Math.random() - .5) * 80 + 'px';
+    b.style.cssText = `width:${size}px;height:${size}px;left:${left}%;--sway:${sway};animation-duration:${dur}s;animation-delay:-${delay}s;`;
+    container.appendChild(b);
+  }
+})();
+
+/* ─────────────────────────────────────────
+   SCROLL REVEAL
+───────────────────────────────────────── */
+const revealEls = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+}, { threshold: .1 });
+revealEls.forEach(el => io.observe(el));
+
+/* ─────────────────────────────────────────
+   FLAPPY FISH GAME
+───────────────────────────────────────── */
+const canvas = document.getElementById('gameCanvas');
+const ctx    = canvas.getContext('2d');
+const W = canvas.width, H = canvas.height;
+
+/* ── State ── */
+let gameState = 'idle'; // 'idle' | 'playing' | 'dead'
+let score = 0, highScore = 0, frame = 0;
+let rafId = null;
+
+/* ── Fish ── */
+const fish = { x: 100, y: H / 2, vy: 0, r: 18 };
+const GRAVITY = 0.38, FLAP = -7.2;
+
+/* ── Pipes ── */
+const PIPE_W = 58, PIPE_GAP = 148, PIPE_SPEED = 2.6, PIPE_INTERVAL = 90;
+let pipes = [], pipeTimer = 0;
+
+/* ── Harpoons ── */
+let harpoons = [], harpoonTimer = 0;
+
+/* ── Background bubbles ── */
+let bgBubbles = [];
+for (let i = 0; i < 20; i++) {
+  bgBubbles.push({
+    x: Math.random() * W, y: Math.random() * H,
+    r: 2 + Math.random() * 5,
+    speed: .3 + Math.random() * .8,
+    alpha: .1 + Math.random() * .3
+  });
+}
+
+/* ── Palette ── */
+const C = {
+  pipe: '#4a7c59', pipeDark: '#2d5c3a', pipeLight: '#7ab87a',
+  sewer: '#8B6914',
+  fishBody: '#f4c842',
+  harpoon: '#e05c3a', harpoonShaft: '#c04030'
+};
+
+/* ──────────────────────────────────────
+   RESET
+────────────────────────────────────── */
+function resetGame() {
+  fish.y = H / 2; fish.vy = 0;
+  pipes = []; harpoons = [];
+  pipeTimer = 0; harpoonTimer = 0;
+  score = 0; frame = 0;
+}
+
+/* ──────────────────────────────────────
+   FLAP
+────────────────────────────────────── */
+function flap() {
+  if (gameState === 'playing') fish.vy = FLAP;
+}
+
+/* ──────────────────────────────────────
+   INPUT
+────────────────────────────────────── */
+document.addEventListener('keydown', e => {
+  if (e.code === 'Space' || e.code === 'ArrowUp') { e.preventDefault(); flap(); }
+});
+canvas.addEventListener('pointerdown', e => { e.preventDefault(); flap(); });
+
+/* ──────────────────────────────────────
+   BUTTONS
+────────────────────────────────────── */
+document.getElementById('startBtn').addEventListener('click', () => {
+  document.getElementById('start-screen').style.display = 'none';
+  startGame();
+});
+
+document.getElementById('restartBtn').addEventListener('click', () => {
+  document.getElementById('gameover-screen').style.display = 'none';
+  startGame();
+});
+
+function startGame() {
+  if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+  resetGame();
+  gameState = 'playing';
+  loop();
+}
+
+/* ──────────────────────────────────────
+   DRAW: BACKGROUND
+────────────────────────────────────── */
+function drawBackground() {
+  const g = ctx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0,   '#010912');
+  g.addColorStop(.4,  '#020f24');
+  g.addColorStop(1,   '#043a5e');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, W, H);
+
+  bgBubbles.forEach(b => {
+    b.y -= b.speed;
+    if (b.y < -b.r) b.y = H + b.r;
+    b.x += Math.sin(b.y * .02) * .3;
+    ctx.beginPath();
+    ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+    ctx.strokeStyle = `rgba(100,200,240,${b.alpha})`;
+    ctx.lineWidth = 1;
+    ctx.stroke();
+  });
+
+  ctx.save();
+  for (let i = 0; i < 5; i++) {
+    const rx = (i / 5) * W + Math.sin(frame * .01 + i) * 20;
+    const g2 = ctx.createLinearGradient(rx, 0, rx + 40, H * .6);
+    g2.addColorStop(0, 'rgba(21,152,200,.04)');
+    g2.addColorStop(1, 'rgba(21,152,200,0)');
+    ctx.fillStyle = g2;
+    ctx.beginPath();
+    ctx.moveTo(rx - 10, 0); ctx.lineTo(rx + 50, 0);
+    ctx.lineTo(rx + 30, H * .6); ctx.lineTo(rx - 5, H * .6);
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
+/* ──────────────────────────────────────
+   DRAW: PIPE
+────────────────────────────────────── */
+function drawSewagePipe(x, topH, bottomY) {
+  /* top pipe */
+  ctx.fillStyle = C.pipe;      ctx.fillRect(x, 0, PIPE_W, topH);
+  ctx.fillStyle = C.pipeDark;  ctx.fillRect(x, 0, 8, topH);
+  ctx.fillStyle = C.pipeLight; ctx.fillRect(x + PIPE_W - 6, 0, 6, topH);
+  ctx.fillStyle = C.sewer;     ctx.fillRect(x - 5, topH - 24, PIPE_W + 10, 24);
+  ctx.fillStyle = '#6b4e10';   ctx.fillRect(x - 5, topH - 24, PIPE_W + 10, 5);
+
+  /* drip */
+  ctx.fillStyle = 'rgba(100,200,0,.75)';
+  const dripH = 14 + Math.sin(frame * .1 + x) * 6;
+  ctx.beginPath();
+  ctx.moveTo(x + PIPE_W/2 - 4, topH);
+  ctx.lineTo(x + PIPE_W/2 + 4, topH);
+  ctx.lineTo(x + PIPE_W/2 + 2, topH + dripH);
+  ctx.quadraticCurveTo(x + PIPE_W/2, topH + dripH + 8, x + PIPE_W/2 - 2, topH + dripH);
+  ctx.fill();
+
+  /* bottom pipe */
+  ctx.fillStyle = C.pipe;      ctx.fillRect(x, bottomY, PIPE_W, H - bottomY);
+  ctx.fillStyle = C.pipeDark;  ctx.fillRect(x, bottomY, 8, H - bottomY);
+  ctx.fillStyle = C.pipeLight; ctx.fillRect(x + PIPE_W - 6, bottomY, 6, H - bottomY);
+  ctx.fillStyle = C.sewer;     ctx.fillRect(x - 5, bottomY, PIPE_W + 10, 24);
+  ctx.fillStyle = '#6b4e10';   ctx.fillRect(x - 5, bottomY + 19, PIPE_W + 10, 5);
+
+  /* icons */
+  ctx.fillStyle = 'rgba(180,255,0,.55)';
+  ctx.font = 'bold 14px monospace';
+  ctx.textAlign = 'center';
+  ctx.fillText('☠', x + PIPE_W/2, Math.max(topH - 30, 20));
+  ctx.fillText('☣', x + PIPE_W/2, bottomY + 40);
+}
+
+/* ──────────────────────────────────────
+   DRAW: FISH
+────────────────────────────────────── */
+function drawFish(x, y, vy) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(Math.max(-30, Math.min(30, vy * 3)) * Math.PI / 180);
+
+  /* tail */
+  ctx.fillStyle = '#d4a800';
+  ctx.beginPath();
+  ctx.moveTo(-18, 0); ctx.lineTo(-30, -12); ctx.lineTo(-30, 12);
+  ctx.closePath(); ctx.fill();
+
+  /* body */
+  ctx.fillStyle = C.fishBody;
+  ctx.beginPath(); ctx.ellipse(0, 0, 18, 12, 0, 0, Math.PI * 2); ctx.fill();
+
+  /* belly */
+  ctx.fillStyle = '#ffe8a0';
+  ctx.beginPath(); ctx.ellipse(2, 3, 12, 7, .2, 0, Math.PI * 2); ctx.fill();
+
+  /* dorsal fin */
+  ctx.fillStyle = '#e8b500';
+  ctx.beginPath();
+  ctx.moveTo(-2, -12); ctx.lineTo(4, -20); ctx.lineTo(10, -12);
+  ctx.closePath(); ctx.fill();
+
+  /* eye */
+  ctx.fillStyle = '#fff';
+  ctx.beginPath(); ctx.arc(10, -3, 5, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#1a1a2e';
+  ctx.beginPath(); ctx.arc(11, -3, 3, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#fff';
+  ctx.beginPath(); ctx.arc(12, -4, 1, 0, Math.PI * 2); ctx.fill();
+
+  /* scales */
+  ctx.strokeStyle = 'rgba(200,140,0,.3)'; ctx.lineWidth = 1;
+  for (let i = -1; i <= 1; i++) {
+    ctx.beginPath(); ctx.arc(i * 7, 0, 5, .5, Math.PI - .5); ctx.stroke();
+  }
+
+  /* mouth */
+  ctx.strokeStyle = '#b88000'; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.arc(16, 2, 4, .3, 1.2); ctx.stroke();
+
+  ctx.restore();
+}
+
+/* ──────────────────────────────────────
+   DRAW: HARPOON
+────────────────────────────────────── */
+function drawHarpoon(h) {
+  ctx.save();
+  ctx.translate(h.x, h.y);
+  ctx.rotate(Math.PI); /* point left */
+
+  /* shaft */
+  ctx.fillStyle = C.harpoonShaft; ctx.fillRect(-50, -3, 50, 6);
+
+  /* tip */
+  ctx.fillStyle = C.harpoon;
+  ctx.beginPath();
+  ctx.moveTo(0, 0); ctx.lineTo(-14, -7); ctx.lineTo(-14, 7);
+  ctx.closePath(); ctx.fill();
+
+  /* barb */
+  ctx.fillStyle = '#c04030';
+  ctx.beginPath();
+  ctx.moveTo(-8, -3); ctx.lineTo(-16, -12); ctx.lineTo(-10, -3);
+  ctx.fill();
+
+  /* feathers */
+  ctx.fillStyle = '#8B4513';
+  ctx.beginPath(); ctx.moveTo(-50,-3); ctx.lineTo(-42,-10); ctx.lineTo(-40,-3); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(-50, 3); ctx.lineTo(-42, 10); ctx.lineTo(-40, 3); ctx.fill();
+
+  /* trail */
+  ctx.strokeStyle = 'rgba(200,80,50,.3)'; ctx.lineWidth = 2;
+  ctx.setLineDash([3, 5]);
+  ctx.beginPath(); ctx.moveTo(-50, 0); ctx.lineTo(-80, 0); ctx.stroke();
+  ctx.setLineDash([]);
+
+  ctx.restore();
+}
+
+/* ──────────────────────────────────────
+   DRAW: HUD
+────────────────────────────────────── */
+function drawHUD() {
+  ctx.fillStyle = 'rgba(0,20,40,.45)';
+  ctx.fillRect(10, 10, 115, 36);
+  ctx.strokeStyle = 'rgba(124,212,239,.2)'; ctx.lineWidth = 1;
+  ctx.strokeRect(10, 10, 115, 36);
+  ctx.fillStyle = '#fff';
+  ctx.font = 'bold 22px serif';
+  ctx.textAlign = 'left';
+  ctx.fillText('🐟 ' + score, 18, 34);
+}
+
+/* ──────────────────────────────────────
+   COLLISION HELPERS
+────────────────────────────────────── */
+function circleRect(cx, cy, cr, rx, ry, rw, rh) {
+  const nx = Math.max(rx, Math.min(cx, rx + rw));
+  const ny = Math.max(ry, Math.min(cy, ry + rh));
+  const dx = cx - nx, dy = cy - ny;
+  return dx*dx + dy*dy < cr*cr;
+}
+
+/* ──────────────────────────────────────
+   UPDATE
+────────────────────────────────────── */
+function update() {
+  frame++;
+
+  fish.vy += GRAVITY;
+  fish.y  += fish.vy;
+
+  if (fish.y - fish.r < 0) { fish.y = fish.r; fish.vy = 0; }
+  if (fish.y + fish.r > H) { die(); return; }
+
+  /* pipes */
+  pipeTimer++;
+  if (pipeTimer >= PIPE_INTERVAL) {
+    const minH = 60, maxH = H - PIPE_GAP - 60;
+    const topH = minH + Math.random() * (maxH - minH);
+    pipes.push({ x: W + 10, topH, bottomY: topH + PIPE_GAP, passed: false });
+    pipeTimer = 0;
+  }
+  for (let i = pipes.length - 1; i >= 0; i--) {
+    pipes[i].x -= PIPE_SPEED + score * .03;
+    if (pipes[i].x + PIPE_W < 0) { pipes.splice(i, 1); continue; }
+    if (!pipes[i].passed && pipes[i].x + PIPE_W < fish.x) { pipes[i].passed = true; score++; }
+    const p = pipes[i];
+    if (
+      circleRect(fish.x, fish.y, fish.r - 3, p.x, 0,         PIPE_W, p.topH)     ||
+      circleRect(fish.x, fish.y, fish.r - 3, p.x, p.bottomY, PIPE_W, H - p.bottomY)
+    ) { die(); return; }
+  }
+
+  /* harpoons */
+  harpoonTimer++;
+  if (harpoonTimer >= Math.max(60, 120 - score * 2)) {
+    harpoons.push({
+      x: W + 60,
+      y: 60 + Math.random() * (H - 120),
+      vx: -(3 + Math.random() * 2 + score * .05)
+    });
+    harpoonTimer = 0;
+  }
+  for (let i = harpoons.length - 1; i >= 0; i--) {
+    harpoons[i].x += harpoons[i].vx;
+    if (harpoons[i].x < -80) { harpoons.splice(i, 1); continue; }
+    if (circleRect(fish.x, fish.y, fish.r - 4, harpoons[i].x - 50, harpoons[i].y - 4, 60, 8)) {
+      die(); return;
+    }
+  }
+}
+
+/* ──────────────────────────────────────
+   DIE
+────────────────────────────────────── */
+function die() {
+  gameState = 'dead';
+  if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+  if (score > highScore) highScore = score;
+  document.getElementById('finalScore').textContent = score + (score === 1 ? ' ponto' : ' pontos');
+  document.getElementById('highScoreDisplay').textContent =
+    score >= highScore ? '🏆 Novo recorde!' : 'Recorde: ' + highScore + ' pontos';
+  document.getElementById('gameover-screen').style.display = 'flex';
+}
+
+/* ──────────────────────────────────────
+   DRAW FRAME
+────────────────────────────────────── */
+function draw() {
+  ctx.clearRect(0, 0, W, H);
+  drawBackground();
+
+  pipes.forEach(p => {
+    const gx = p.x + PIPE_W / 2;
+    const grd = ctx.createRadialGradient(gx, p.topH, 0, gx, p.topH, 55);
+    grd.addColorStop(0, 'rgba(100,255,0,.13)');
+    grd.addColorStop(1, 'rgba(100,255,0,0)');
+    ctx.fillStyle = grd;
+    ctx.fillRect(p.x - 55, p.topH - 55, PIPE_W + 110, 110);
+  });
+
+  pipes.forEach(p => drawSewagePipe(p.x, p.topH, p.bottomY));
+  harpoons.forEach(h => drawHarpoon(h));
+  drawFish(fish.x, fish.y, fish.vy);
+  drawHUD();
+
+  ctx.fillStyle = 'rgba(21,152,200,.04)';
+  ctx.fillRect(0, 0, W, 3);
+}
+
+/* ──────────────────────────────────────
+   GAME LOOP
+────────────────────────────────────── */
+function loop() {
+  if (gameState !== 'playing') return;
+  update();
+  if (gameState !== 'playing') return; /* might have died inside update */
+  draw();
+  rafId = requestAnimationFrame(loop);
+}
+
+/* ──────────────────────────────────────
+   IDLE ANIMATION
+────────────────────────────────────── */
+function idleDraw() {
+  if (gameState !== 'idle') return;
+  frame++;
+  drawBackground();
+  const bobY = H / 2 + Math.sin(frame * .05) * 20;
+  drawFish(fish.x, bobY, Math.sin(frame * .05) * 2);
+  requestAnimationFrame(idleDraw);
+}
+idleDraw();
+</script>
+</body>
+</html>
